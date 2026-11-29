@@ -95,7 +95,7 @@ async def start_create(message: MessageEvent):
     # update
     if payload["action"] == "edit_fact":
 
-        facts = await VkFactRepository.get_facts_list(limit=9)
+        facts = await VkFactRepository.get_facts_list(limit=3)
         if not facts:
             return await message.answer("Фактов нет.")
 
@@ -136,7 +136,7 @@ async def start_create(message: MessageEvent):
 
     if payload["action"] == "edit_opinion":
 
-        opinions = await VkOpinionRepository.get_opinions_list(limit=9)
+        opinions = await VkOpinionRepository.get_opinions_list(limit=3)
         if not opinions:
             return await message.answer("Сборов нет.")
 
@@ -177,7 +177,7 @@ async def start_create(message: MessageEvent):
 
     if payload["action"] == "edit_riddle":
 
-        riddles = await VkRiddleRepository.get_riddle_list(limit=9)
+        riddles = await VkRiddleRepository.get_riddle_list(limit=3)
         if not riddles:
             return await message.answer("Загадок нет.")
 
@@ -218,7 +218,7 @@ async def start_create(message: MessageEvent):
 
     if payload["action"] == "edit_test":
 
-        tests = await VkTestRepository.get_tests_list(limit=9)
+        tests = await VkTestRepository.get_tests_list(limit=3)
         if not tests:
             return await message.answer("Ролевых игр нет.")
 

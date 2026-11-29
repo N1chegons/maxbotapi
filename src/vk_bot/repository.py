@@ -44,7 +44,7 @@ class VkUserRepository:
 
 class VkFactRepository:
     @classmethod
-    async def get_facts_list(cls, limit: int = 10):
+    async def get_facts_list(cls, limit: int = 3):
         logger.debug(f"Получение списка фактов")
         async with async_session() as session:
             stmt = select(Question).where(Question.type == ContentType.FACT).order_by(Question.created_at.desc()).limit(limit)
@@ -88,7 +88,7 @@ class VkFactRepository:
 
 class VkRiddleRepository:
     @classmethod
-    async def get_riddle_list(cls, limit: int = 10):
+    async def get_riddle_list(cls, limit: int = 3):
         logger.debug(f"Получение списка загадок")
         async with async_session() as session:
             stmt = select(Question).where(Question.type == ContentType.RIDDLE).order_by(Question.created_at.desc()).limit(limit)
@@ -133,7 +133,7 @@ class VkRiddleRepository:
 
 class VkOpinionRepository:
     @classmethod
-    async def get_opinions_list(cls, limit: int = 10):
+    async def get_opinions_list(cls, limit: int = 3):
         logger.debug(f"Получение списка сборов")
         async with async_session() as session:
             stmt = select(Question).where(Question.type == ContentType.OPINION).order_by(Question.created_at.desc()).limit(limit)
@@ -177,7 +177,7 @@ class VkOpinionRepository:
 
 class VkTestRepository:
     @classmethod
-    async def get_tests_list(cls, limit: int = 10):
+    async def get_tests_list(cls, limit: int = 3):
         logger.debug(f"Получение списка тестов")
         async with async_session() as session:
             stmt = select(Question).where(Question.type == ContentType.TEST).order_by(Question.created_at.desc()).limit(limit)

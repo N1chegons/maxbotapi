@@ -59,7 +59,7 @@ class FactSenderService:
         post_text = mailing.title
         full_url = mailing.video_url if hasattr(mailing, 'video_url') else mailing.url
         chat_link = "https://vk.me/club216257056?ref=opinion"
-        post_text = f"{mailing.title}\n\n👉 Высказать мнение: {chat_link}"
+        post_text = f"{mailing.title}\n\n"
 
         attachment = None
         if full_url:
@@ -98,7 +98,7 @@ class FactSenderService:
         post_text = riddle.title
         full_url = riddle.video_url if hasattr(riddle, 'video_url') else riddle.url
         chat_link = f"https://vk.me/club216257056?ref=riddle_{riddle.id}"
-        post_text = f"Загадка 🧩\n{riddle.title}\nПосмотри видео, чтобы верно ответить на вопрос -> {full_url}\n\n👉 Ответить на вопрос: {chat_link}"
+        post_text = f"{riddle.title}\nПосмотри видео, чтобы верно ответить на вопрос -> {full_url}\n\n"
 
         attachment = None
         if full_url:
@@ -138,7 +138,7 @@ class FactSenderService:
         post_text = test.title
         full_url = test.video_url if hasattr(test, 'video_url') else test.url
         chat_link = f"https://vk.me/club216257056?ref=test_{test.id}"
-        post_text = f"{test.title}\n\n👉 Высказать мнение: {chat_link}"
+        post_text = f"{test.title}"
 
         attachment = None
         if full_url:
