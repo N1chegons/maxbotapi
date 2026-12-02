@@ -471,6 +471,12 @@ async def handle_message(event: MessageCreated):
     #     )
     #     return
 
+    msg_id = event.message.body.mid
+
+    if msg_id in processed_messages:
+        logger.info(f"⛔ Дубликат сообщения {msg_id} проигнорирован")
+        return
+
     selected_topic = "Мировоззрение"
     index_id = THEMES_INDEXES.get(selected_topic)
     history = await MaxService.get_history(user_id, "MAX_Dominant", limit=200)
@@ -506,6 +512,12 @@ async def handle_voice_message(event: MessageCreated):
     #     )
 
     # else:
+    msg_id = event.message.body.mid
+
+    if msg_id in processed_messages:
+        logger.info(f"⛔ Дубликат сообщения {msg_id} проигнорирован")
+        return
+
     selected_topic = "Мировоззрение"
     index_id = THEMES_INDEXES.get(selected_topic)
     history = await MaxService.get_history(user_id, "MAX_Dominant", limit=200)
