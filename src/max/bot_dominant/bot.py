@@ -30,6 +30,8 @@ pending_igor_questions = {}
 waiting_for_igor_question = {}
 waiting_for_report_text = {}
 pending_bot_reports = {}
+
+processed_messages = set()
 # logic
 @dp.bot_started()
 async def bot_started(event: BotStarted):
